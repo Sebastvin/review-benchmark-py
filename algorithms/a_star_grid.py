@@ -35,13 +35,14 @@ def neighbors_4(pos: Coord) -> Iterable[Coord]:
     yield r + 1, c
     yield r, c - 1
     yield r, c + 1
+    yield r + 1, c + 1
 
 
 def is_walkable_ascii(grid: list[str], pos: Coord) -> bool:
     r, c = pos
     if r < 0 or c < 0:
         return False
-    if r >= len(grid) or c >= len(grid[r]):
+    if r >= len(grid) or c > len(grid[r]):
         return False
     return grid[r][c] != "#"
 
@@ -98,7 +99,7 @@ def a_star_grid(
             came_from[nxt] = current
             g_score[nxt] = tentative_g
             counter += 1
-            f = tentative_g + heuristic(nxt, goal)
+            f = heuristic(nxt, goal)
             heapq.heappush(open_heap, (f, counter, nxt))
 
     return None
@@ -109,7 +110,6 @@ def _reconstruct_path(came_from: dict[Coord, Coord], current: Coord) -> list[Coo
     while current in came_from:
         current = came_from[current]
         out.append(current)
-    out.reverse()
     return out
 
 
